@@ -3,6 +3,7 @@ using UnityEngine;
 public class player : MonoBehaviour
 {
     public float speed = 1.0f;
+
     Rigidbody2D rb;
     void Start()
     {
@@ -13,6 +14,7 @@ public class player : MonoBehaviour
     void Update()
     {
         float move = Input.GetAxis("Horizontal");
-        rb.linearVelocity = new Vector2 (move * speed, rb.linearVelocityY);
+        rb.AddForceX(speed * move);
+ 
     }
 }
